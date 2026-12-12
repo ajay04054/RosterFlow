@@ -1,0 +1,131 @@
+
+.brand-section {
+  background: #ffffff;
+  padding: 26px;
+  margin-top: 24px;
+  border-radius: 14px;
+  border: 1px solid #dbe4f0;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+.brand-section h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: #172554;
+}
+
+.brand-section p {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.brand-section form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.brand-section form input {
+  flex: 1;
+  min-width: 200px;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+}
+
+.brand-section form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.brand-section form button {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brand-section form button:hover {
+  background: #1d4ed8;
+}
+
+.brand-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.brand-item {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-top: 4px solid #2563eb;
+  padding: 20px 15px;
+  border-radius: 10px;
+  color: #1e40af;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(37, 99, 235, 0.12);
+}
+
+.brand-item h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.brand-item button {
+  color: #ffffff;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.brand-item button:first-of-type {
+  background: #2563eb;
+}
+
+.brand-item button:first-of-type:hover {
+  background: #1d4ed8;
+}
+
+.brand-item button:last-of-type {
+  background: #dc2626;
+}
+
+.brand-item button:last-of-type:hover {
+  background: #b91c1c;
+}
+
+@media (max-width: 900px) {
+  .brand-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .brand-section {
+    padding: 16px;
+  }
+
+  .brand-list {
+    grid-template-columns: 1fr;
+  }
+}

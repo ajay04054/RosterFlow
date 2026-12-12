@@ -1,0 +1,82 @@
+
+.add-employee-section {
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
+
+.add-employee-section > button {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.add-employee-section > button:hover {
+  background: #1d4ed8;
+}
+
+.add-employee-section form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  background: #ffffff;
+  padding: 25px;
+  margin-top: 18px;
+  border: 1px solid #e8edf5;
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.add-employee-section input,
+.add-employee-section select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #dbe2ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.add-employee-section input:focus,
+.add-employee-section select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.add-employee-section input[readonly] {
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.add-employee-section form button {
+  grid-column: 1 / -1;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-employee-section form button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .add-employee-section form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+}

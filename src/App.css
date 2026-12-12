@@ -1,0 +1,261 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: 'Inter', Arial, sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+  font-synthesis: none;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+  min-width: 320px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f5f7fb;
+  align-items: flex-start;
+}
+
+.sidebar {
+  flex: 0 0 250px;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 36px;
+  max-width: none;
+  margin: 0;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 36px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Top header */
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  padding: 20px 26px;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.top-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #172554;
+  margin-bottom: 5px;
+}
+
+.top-header p {
+  color: #7b879b;
+  font-size: 13px;
+}
+
+/* Welcome section */
+
+.welcome-section {
+  background: linear-gradient(115deg, #172554 0%, #1d4ed8 65%, #3b82f6 100%);
+  padding: 26px 30px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  color: #ffffff;
+  box-shadow: 0 5px 16px rgba(37, 99, 235, 0.12);
+}
+
+.welcome-section h1 {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  letter-spacing: -0.5px;
+}
+
+.welcome-section p {
+  color: #dbeafe;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Dashboard statistics */
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0 0 30px;
+}
+
+/* Common section styling */
+
+.main-content > section:not(.welcome-section):not(.stats-container) {
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.main-content h2 {
+  color: #172554;
+  font-weight: 700;
+}
+
+/* Tables */
+
+.main-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: #ffffff;
+}
+
+.main-content th {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  padding: 13px 14px;
+  white-space: nowrap;
+}
+
+.main-content td {
+  color: #334155;
+  font-size: 13px;
+  padding: 13px 14px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.main-content tr:hover td {
+  background: #f8faff;
+}
+
+/* Form controls */
+
+.main-content input,
+.main-content select,
+.main-content textarea {
+  max-width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #dbe2ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172033;
+  outline: none;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.main-content input:focus,
+.main-content select:focus,
+.main-content textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Buttons */
+
+.main-content button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.main-content button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.main-content button:active {
+  transform: translateY(0);
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .main-content {
+    padding: 24px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .main-content {
+    padding: 14px;
+  }
+
+  .top-header {
+    padding: 17px;
+  }
+
+  .welcome-section {
+    padding: 25px 20px;
+  }
+
+  .welcome-section h1 {
+    font-size: 23px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .main-content > section:not(.welcome-section):not(.stats-container) {
+    padding: 17px;
+    overflow-x: auto;
+  }
+
+  .main-content table {
+    min-width: 600px;
+  }
+}
+
+.navigation-section {
+  scroll-margin-top: 25px;
+}

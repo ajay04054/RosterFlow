@@ -1,0 +1,89 @@
+
+.pod-section {
+  background: #ffffff;
+  padding: 25px;
+  margin-top: 25px;
+  border-radius: 14px;
+  border: 1px solid #e8edf5;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.pod-section h2 {
+  margin-bottom: 8px;
+  color: #172554;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.pod-section p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pod-section > button {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 17px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pod-section > button:hover {
+  background: #1d4ed8;
+}
+
+.pod-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+  margin-top: 22px;
+}
+
+.pod-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #f8faff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pod-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.06);
+}
+
+.pod-item h3 {
+  color: #1e40af;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.pod-item p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.pod-item button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  background: #eaf0fb;
+  color: #1e40af;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pod-item button:hover {
+  background: #dbeafe;
+}
