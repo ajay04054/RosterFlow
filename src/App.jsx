@@ -15,6 +15,8 @@ import CoverageManagement from './components/CoverageManagement'
 import EmployeeAvailability from './components/EmployeeAvailability'
 import './App.css'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
+
 const initialEmployees = [
   { id: 'EMP001', name: 'Rahul Sharma', brand: 'Brand A', process: 'Customer Support', pod: 'Pod 1', podLead: 'Rahul Sharma' },
   { id: 'EMP002', name: 'Priya Patel', brand: 'Brand B', process: 'Technical Support', pod: 'Pod 2', podLead: 'Priya Patel' },
@@ -98,7 +100,6 @@ function App() {
   ])
 
   const [leaves, setLeaves] = useState([])
-
   const [coverageRules, setCoverageRules] = useState([])
   const [availability, setAvailability] = useState([])
   const [brandCalendars, setBrandCalendars] = useState({})
@@ -117,7 +118,7 @@ function App() {
 
     async function loadEmployees() {
       try {
-        const response = await fetch('http://127.0.0.1:5000/api/employees')
+        const response = await fetch(`${API_BASE_URL}/api/employees`)
 
         if (!response.ok) {
           throw new Error('Could not connect to the employee database.')
@@ -127,14 +128,11 @@ function App() {
 
         if (databaseEmployees.length === 0) {
           for (const employee of initialEmployees) {
-            const addResponse = await fetch(
-              'http://127.0.0.1:5000/api/employees',
-              {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(employee),
-              }
-            )
+            const addResponse = await fetch(`${API_BASE_URL}/api/employees`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(employee),
+            })
 
             if (!addResponse.ok) {
               throw new Error('Could not transfer sample employees to the database.')
@@ -171,7 +169,7 @@ function App() {
 
     async function loadBrands() {
       try {
-        let response = await fetch('http://127.0.0.1:5000/api/brands')
+        let response = await fetch(`${API_BASE_URL}/api/brands`)
 
         if (!response.ok) {
           throw new Error('Unable to fetch brands.')
@@ -180,10 +178,10 @@ function App() {
         let databaseBrands = await response.json()
 
         if (databaseBrands.length === 0) {
-          const initialBrands = ['Brand A', 'Brand B', 'Brand C', 'Brand D']
+          const initialBrandNames = ['Brand A', 'Brand B', 'Brand C', 'Brand D']
 
-          for (const name of initialBrands) {
-            const addResponse = await fetch('http://127.0.0.1:5000/api/brands', {
+          for (const name of initialBrandNames) {
+            const addResponse = await fetch(`${API_BASE_URL}/api/brands`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ name }),
@@ -194,7 +192,7 @@ function App() {
             }
           }
 
-          response = await fetch('http://127.0.0.1:5000/api/brands')
+          response = await fetch(`${API_BASE_URL}/api/brands`)
 
           if (!response.ok) {
             throw new Error('Unable to reload brands.')
@@ -221,7 +219,7 @@ function App() {
 
     async function loadProcesses() {
       try {
-        let response = await fetch('http://127.0.0.1:5000/api/processes')
+        let response = await fetch(`${API_BASE_URL}/api/processes`)
 
         if (!response.ok) {
           throw new Error('Unable to fetch processes.')
@@ -230,7 +228,7 @@ function App() {
         let databaseProcesses = await response.json()
 
         if (databaseProcesses.length === 0) {
-          const initialProcesses = [
+          const initialProcessNames = [
             'Customer Support',
             'Technical Support',
             'Sales Support',
@@ -239,22 +237,19 @@ function App() {
             'Operations',
           ]
 
-          for (const name of initialProcesses) {
-            const addResponse = await fetch(
-              'http://127.0.0.1:5000/api/processes',
-              {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name }),
-              }
-            )
+          for (const name of initialProcessNames) {
+            const addResponse = await fetch(`${API_BASE_URL}/api/processes`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name }),
+            })
 
             if (!addResponse.ok) {
               throw new Error('Unable to save sample processes.')
             }
           }
 
-          response = await fetch('http://127.0.0.1:5000/api/processes')
+          response = await fetch(`${API_BASE_URL}/api/processes`)
 
           if (!response.ok) {
             throw new Error('Unable to reload processes.')
@@ -281,7 +276,7 @@ function App() {
 
     async function loadPods() {
       try {
-        let response = await fetch('http://127.0.0.1:5000/api/pods')
+        let response = await fetch(`${API_BASE_URL}/api/pods`)
 
         if (!response.ok) {
           throw new Error('Unable to fetch pods.')
@@ -298,7 +293,7 @@ function App() {
           ]
 
           for (const pod of initialPods) {
-            const addResponse = await fetch('http://127.0.0.1:5000/api/pods', {
+            const addResponse = await fetch(`${API_BASE_URL}/api/pods`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(pod),
@@ -309,7 +304,7 @@ function App() {
             }
           }
 
-          response = await fetch('http://127.0.0.1:5000/api/pods')
+          response = await fetch(`${API_BASE_URL}/api/pods`)
 
           if (!response.ok) {
             throw new Error('Unable to reload pods.')
@@ -342,7 +337,7 @@ function App() {
 
     async function loadLeaves() {
       try {
-        let response = await fetch('http://127.0.0.1:5000/api/leaves')
+        let response = await fetch(`${API_BASE_URL}/api/leaves`)
 
         if (!response.ok) {
           throw new Error('Unable to fetch leave requests.')
@@ -350,24 +345,20 @@ function App() {
 
         let databaseLeaves = await response.json()
 
-        // Add sample leaves only when the database is empty
         if (databaseLeaves.length === 0) {
           for (const leave of initialLeaves) {
-            const addResponse = await fetch(
-              'http://127.0.0.1:5000/api/leaves',
-              {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(leave),
-              }
-            )
+            const addResponse = await fetch(`${API_BASE_URL}/api/leaves`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(leave),
+            })
 
             if (!addResponse.ok) {
               throw new Error('Unable to save sample leave requests.')
             }
           }
 
-          response = await fetch('http://127.0.0.1:5000/api/leaves')
+          response = await fetch(`${API_BASE_URL}/api/leaves`)
 
           if (!response.ok) {
             throw new Error('Unable to reload leave requests.')
@@ -395,45 +386,15 @@ function App() {
 
     loadLeaves()
   }, [])
-    // Load employee availability from SQLite
+
+  // Load employee availability from SQLite
   useEffect(() => {
     if (availabilityLoadingStarted.current) return
     availabilityLoadingStarted.current = true
 
     async function loadAvailability() {
       try {
-        const response = await fetch('http://127.0.0.1:5000/api/availability')
-
-        if (!response.ok) {
-          throw new Error('Unable to fetch employee availability.')
-        }
-
-        const databaseAvailability = await response.json()
-
-        const formattedAvailability = databaseAvailability.map((item) => ({
-          id: item.id,
-          employeeId: item.employee_id,
-          employeeName: item.employee_name,
-          weeklyOff: item.weekly_off,
-        }))
-
-        setAvailability(formattedAvailability)
-      } catch (error) {
-        console.error('Availability loading error:', error)
-        alert('Unable to load employee availability from SQLite.')
-      }
-    }
-
-    loadAvailability()
-  }, [])
-    // Load employee availability from SQLite
-  useEffect(() => {
-    if (availabilityLoadingStarted.current) return
-    availabilityLoadingStarted.current = true
-
-    async function loadAvailability() {
-      try {
-        const response = await fetch('http://127.0.0.1:5000/api/availability')
+        const response = await fetch(`${API_BASE_URL}/api/availability`)
 
         if (!response.ok) {
           throw new Error('Unable to fetch employee availability.')
@@ -460,7 +421,7 @@ function App() {
 
   // Add employee to SQLite
   async function handleAddEmployee(newEmployee) {
-    const response = await fetch('http://127.0.0.1:5000/api/employees', {
+    const response = await fetch(`${API_BASE_URL}/api/employees`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newEmployee),
@@ -480,7 +441,7 @@ function App() {
   // Update employee in SQLite
   async function handleUpdateEmployee(updatedEmployee) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/employees/${encodeURIComponent(updatedEmployee.id)}`,
+      `${API_BASE_URL}/api/employees/${encodeURIComponent(updatedEmployee.id)}`,
       {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -504,7 +465,7 @@ function App() {
   // Delete employee from SQLite
   async function handleDeleteEmployee(employeeId) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/employees/${encodeURIComponent(employeeId)}`,
+      `${API_BASE_URL}/api/employees/${encodeURIComponent(employeeId)}`,
       { method: 'DELETE' }
     )
 
@@ -525,7 +486,7 @@ function App() {
 
   // Add brand to SQLite
   async function handleAddBrand(name) {
-    const response = await fetch('http://127.0.0.1:5000/api/brands', {
+    const response = await fetch(`${API_BASE_URL}/api/brands`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name }),
@@ -544,7 +505,7 @@ function App() {
   // Update brand in SQLite
   async function handleUpdateBrand(brand) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/brands/${brand.id}`,
+      `${API_BASE_URL}/api/brands/${brand.id}`,
       {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -568,7 +529,7 @@ function App() {
   // Delete brand from SQLite
   async function handleDeleteBrand(brandId) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/brands/${brandId}`,
+      `${API_BASE_URL}/api/brands/${brandId}`,
       { method: 'DELETE' }
     )
 
@@ -585,7 +546,7 @@ function App() {
 
   // Add process to SQLite
   async function handleAddProcess(name) {
-    const response = await fetch('http://127.0.0.1:5000/api/processes', {
+    const response = await fetch(`${API_BASE_URL}/api/processes`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name }),
@@ -604,7 +565,7 @@ function App() {
   // Update process in SQLite
   async function handleUpdateProcess(process) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/processes/${process.id}`,
+      `${API_BASE_URL}/api/processes/${process.id}`,
       {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -628,7 +589,7 @@ function App() {
   // Delete process from SQLite
   async function handleDeleteProcess(processId) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/processes/${processId}`,
+      `${API_BASE_URL}/api/processes/${processId}`,
       { method: 'DELETE' }
     )
 
@@ -645,7 +606,7 @@ function App() {
 
   // Add pod to SQLite
   async function handleAddPod(newPod) {
-    const response = await fetch('http://127.0.0.1:5000/api/pods', {
+    const response = await fetch(`${API_BASE_URL}/api/pods`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newPod),
@@ -670,7 +631,7 @@ function App() {
   // Update pod in SQLite
   async function handleUpdatePod(updatedPod) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/pods/${updatedPod.id}`,
+      `${API_BASE_URL}/api/pods/${updatedPod.id}`,
       {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -705,7 +666,7 @@ function App() {
   // Delete pod from SQLite
   async function handleDeletePod(podId) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/pods/${podId}`,
+      `${API_BASE_URL}/api/pods/${podId}`,
       { method: 'DELETE' }
     )
 
@@ -722,7 +683,7 @@ function App() {
 
   // Add leave request to SQLite
   async function handleAddLeave(newLeave) {
-    const response = await fetch('http://127.0.0.1:5000/api/leaves', {
+    const response = await fetch(`${API_BASE_URL}/api/leaves`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newLeave),
@@ -750,7 +711,7 @@ function App() {
   // Update leave request in SQLite
   async function handleUpdateLeave(updatedLeave) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/leaves/${updatedLeave.id}`,
+      `${API_BASE_URL}/api/leaves/${updatedLeave.id}`,
       {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -791,7 +752,7 @@ function App() {
   // Delete leave request from SQLite
   async function handleDeleteLeave(leaveId) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/leaves/${leaveId}`,
+      `${API_BASE_URL}/api/leaves/${leaveId}`,
       { method: 'DELETE' }
     )
 
@@ -805,7 +766,8 @@ function App() {
       previous.filter((leave) => leave.id !== leaveId)
     )
   }
-    // Add or update employee availability in SQLite
+
+  // Add or update employee availability in SQLite
   async function handleSaveAvailability(availabilityRecord) {
     const existingRecord = availability.find(
       (item) => item.employeeId === availabilityRecord.employeeId
@@ -815,8 +777,8 @@ function App() {
 
     const response = await fetch(
       isUpdate
-        ? `http://127.0.0.1:5000/api/availability/${encodeURIComponent(availabilityRecord.employeeId)}`
-        : 'http://127.0.0.1:5000/api/availability',
+        ? `${API_BASE_URL}/api/availability/${encodeURIComponent(availabilityRecord.employeeId)}`
+        : `${API_BASE_URL}/api/availability`,
       {
         method: isUpdate ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -857,7 +819,7 @@ function App() {
   // Delete employee availability from SQLite
   async function handleDeleteAvailability(employeeId) {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/availability/${encodeURIComponent(employeeId)}`,
+      `${API_BASE_URL}/api/availability/${encodeURIComponent(employeeId)}`,
       { method: 'DELETE' }
     )
 
@@ -945,16 +907,16 @@ function App() {
             onDeleteLeave={handleDeleteLeave}
           />
         </section>
-        <section id="availability" className="navigation-section">
-  <EmployeeAvailability
-    employees={employees}
-    availability={availability}
-    onSaveAvailability={handleSaveAvailability}
-    onDeleteAvailability={handleDeleteAvailability}
-  />
-</section>
 
-        
+        <section id="availability" className="navigation-section">
+          <EmployeeAvailability
+            employees={employees}
+            availability={availability}
+            onSaveAvailability={handleSaveAvailability}
+            onDeleteAvailability={handleDeleteAvailability}
+          />
+        </section>
+
         <section id="calendar" className="navigation-section">
           <WorkingCalendar
             brands={brands}

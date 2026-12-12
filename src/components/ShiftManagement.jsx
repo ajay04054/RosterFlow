@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import './ShiftManagement.css'
 
-const API_URL = 'http://127.0.0.1:5000/api/shifts'
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'}/api/shifts`
 
 function formatTime(time) {
   if (!time) return ''

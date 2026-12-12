@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import './RosterScheduling.css'
 
-const API_URL = 'http://127.0.0.1:5000/api/rosters'
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'}/api/rosters`
 
 function RosterScheduling({
   employees = [],

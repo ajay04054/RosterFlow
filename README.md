@@ -48,7 +48,7 @@ RosterFlow/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ajay04054/RosterFlow.git
 cd RosterFlow
 ```
 
@@ -58,11 +58,20 @@ cd RosterFlow
 npm install
 ```
 
-### 3. Install backend dependencies
+### 3. Configure environment
+
+Create a `.env` file in the project root using `.env.example` as a reference.
+
+Set the backend API URL:
+
+VITE_API_URL=http://127.0.0.1:5000
+
+### 4. Install backend dependencies
 
 ```bash
-cd Backend
-pip install flask flask-cors
+pip install -r requirements.txt
+```
+
 ```
 
 ### 4. Start the backend
